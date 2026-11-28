@@ -39,6 +39,11 @@ jobs:
           # paratest is never installed for an 11.5 cell. See the note on #17.
           - phpunit: '11.5'
             paratest: true
+          # The paratest releases that allow PHP 8.6 (>= 7.25) all require
+          # PHPUnit ^13.3.4, so paratest on 8.6 is a PHPUnit 13 cell only.
+          - php: '8.6'
+            phpunit: '12.0'
+            paratest: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
